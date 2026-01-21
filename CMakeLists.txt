@@ -11,9 +11,16 @@ find_package(rclcpp REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(cv_bridge REQUIRED)
 find_package(OpenCV REQUIRED)
+
 add_executable(image_publisher src/image_publisher.cpp)
-ament_target_dependencies(image_publisher rclcpp sensor_msgs cv_bridge OpenCV)
+ament_target_dependencies(image_publisher rclcpp sensor_msgs cv_bridge)
 target_link_libraries(image_publisher ${OpenCV_LIBS})
+
+install(TARGETS
+  image_publisher
+  DESTINATION lib/${PROJECT_NAME}
+)
+
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
   # the following line skips the linter which checks for copyrights
@@ -25,9 +32,6 @@ if(BUILD_TESTING)
   set(ament_cmake_cpplint_FOUND TRUE)
   ament_lint_auto_find_test_dependencies()
 endif()
-install(TARGETS
-  image_publisher
-  DESTINATION lib/${PROJECT_NAME}
-)
+
 
 ament_package()
