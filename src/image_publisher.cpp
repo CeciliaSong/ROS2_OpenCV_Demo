@@ -1,7 +1,7 @@
 #include<rclcpp/rclcpp.hpp>
-#include<sensor_msgs/msg/string.hpp>
-#include<cvbridge/cvbbridge.hpp>
-#include<opencv2.opencv.hpp>
+#include<sensor_msgs/msg/image.hpp>
+#include<cv_bridge/cv_bridge.hpp>
+#include<opencv2/opencv.hpp>
 #include<string>
 
 class ImagePublisher : public rclcpp::Node
